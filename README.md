@@ -2,59 +2,99 @@
 
 ## Project Overview
 
-This project focuses on applying Machine Learning techniques to bank loan data to predict loan amounts and loan approval status.
+This project applies machine learning to bank loan data to predict loan amounts and loan approval status.
 
-Four Machine Learning models have been implemented using Python, covering both Regression and Classification techniques.
+Four models are implemented in Python, covering both regression and classification techniques. The work moves from a single-variable baseline to a multi-variable model and finally to a classifier, so the effect of each modelling decision is visible directly in the results.
 
 ## Project Objectives
 
-- Understand and implement Machine Learning algorithms.
+- Understand and implement core machine learning algorithms.
 - Predict loan amounts using applicant income and financial information.
 - Study the relationship between multiple financial variables.
-- Apply Dummy Variable Encoding to categorical data.
-- Predict loan approval status using Logistic Regression.
+- Apply dummy variable encoding to categorical data.
+- Predict loan approval status using logistic regression.
 - Evaluate and interpret model performance.
 
 ## Dataset Information
 
-- **Dataset:** `loan_approval_dataset.csv`
-- **Total Records:** 4,269
-- **Total Features:** 13
-- **Source:** Kaggle
-- **Usage:** The dataset is described as open-source and suitable for publication. Please retain the original Kaggle attribution and comply with the specific licence shown on the dataset's Kaggle page.
+| Attribute | Detail |
+|---|---|
+| File | `loan_approval_dataset.csv` |
+| Records | 4,269 |
+| Columns | 13 — 11 applicant and financial features, a loan identifier, and the target |
+| Target | `loan_status` (Approved / Rejected) |
+| Class balance | 2,656 approved, 1,613 rejected |
+| Source | [Kaggle — Loan Approval Prediction Dataset](https://www.kaggle.com/datasets/architsharma01/loan-approval-prediction-dataset) |
 
 The dataset contains information about:
 
-- Applicant details: Number of dependents, education and self-employment status.
-- Financial details: Annual income, loan amount and loan term.
-- Credit information: CIBIL score.
-- Asset information: Residential, commercial, luxury and bank asset values.
-- Target variable: Loan status (Approved or Rejected).
+- **Applicant details** — number of dependents, education and self-employment status.
+- **Financial details** — annual income, loan amount and loan term.
+- **Credit information** — CIBIL score.
+- **Asset information** — residential, commercial, luxury and bank asset values.
+- **Target variable** — loan status (Approved or Rejected).
 
-**Dataset attribution:** The Loan Approval Prediction Dataset was sourced from [Kaggle](https://www.kaggle.com/datasets/architsharma01/loan-approval-prediction-dataset). Please refer to the original dataset page for licensing and usage terms.
+The dataset was sourced from Kaggle. Please refer to the original dataset page for its licensing and usage terms.
 
 ## Machine Learning Models Implemented
 
 | No. | Algorithm | Objective |
 |---|---|---|
 | 1 | Simple Linear Regression | Predict loan amount using annual income |
-| 2 | Multiple Linear Regression | Predict loan amount using multiple numerical variables |
+| 2 | Multiple Linear Regression | Predict loan amount using income, CIBIL score and loan term |
 | 3 | Multiple Linear Regression with Dummy Variables | Predict loan amount using numerical and categorical variables |
 | 4 | Logistic Regression | Predict loan approval status |
 
 ## Model Evaluation Metrics
 
-**For Regression Models:**
+**For regression models:**
 - R-squared (R²)
 - Mean Squared Error (MSE)
 - Root Mean Squared Error (RMSE)
 
-**For Classification Model:**
-- Accuracy Score
-- Confusion Matrix
+**For the classification model:**
+- Accuracy score
+- Confusion matrix
 - Precision
 - Recall
 - F1-score
+
+## Results
+
+The figures below are the outputs recorded in the notebooks. The data was split 80/20 into 3,415 training rows and 854 test rows.
+
+### Regression — predicting loan amount
+
+| Model | R² | RMSE |
+|---|---|---|
+| Simple linear regression (annual income) | 0.8517 | 3,448,385 |
+| Multiple linear regression (income, CIBIL score, loan term) | 0.8517 | 3,448,101 |
+| Multiple linear regression with dummy variables | 0.8517 | 3,448,101 |
+
+Annual income correlates with loan amount at 0.927, with a regression coefficient of 2.99 — each additional unit of income is associated with roughly three units of loan amount.
+
+Adding CIBIL score and loan term moved R² from 0.851701 to 0.851725, a change in the fifth decimal place. Adding dummy variables for education and self-employment produced the same result again. Neither step improved the model in any practical sense, which indicates that loan amount in this dataset is almost entirely explained by income.
+
+### Classification — predicting loan approval
+
+| Metric | Value |
+|---|---|
+| Accuracy | 79.86% |
+| Test samples | 854 |
+
+| Class | Precision | Recall | F1-score | Support |
+|---|---|---|---|---|
+| Rejected | 0.80 | 0.61 | 0.69 | 318 |
+| Approved | 0.80 | 0.91 | 0.85 | 536 |
+
+Confusion matrix:
+
+|  | Predicted Rejected | Predicted Approved |
+|---|---|---|
+| **Actual Rejected** | 194 | 124 |
+| **Actual Approved** | 48 | 488 |
+
+The model identifies 91% of approvals but only 61% of rejections, missing 124 of the 318 rejected applications. Because the test set contains substantially more approvals (536) than rejections (318), overall accuracy overstates how well the model handles the outcome that matters most in credit risk — a rejected applicant.
 
 ## Technologies and Libraries Used
 
@@ -64,6 +104,8 @@ The dataset contains information about:
 - NumPy
 - Matplotlib
 - Scikit-learn
+
+Dependencies are listed in `requirements.txt`.
 
 ## Repository Structure
 
@@ -78,24 +120,26 @@ Bank-Loan-Prediction-Using-Machine-Learning/
 ├── 03_Multiple_Linear_Regression_Dummy_Variables.ipynb
 ├── 04_Logistic_Regression_Loan_Approval_Prediction.ipynb
 │
+├── requirements.txt
+├── LICENSE
 └── README.md
 ```
 
 ## Key Learning Outcomes
 
-- Data loading, cleaning and preprocessing.
+- Data loading, inspection and cleaning.
 - Selection of independent and dependent variables.
-- Training and testing Machine Learning models.
-- Implementation of regression and classification algorithms.
-- Categorical data encoding using Dummy Variables.
-- Model evaluation and performance interpretation.
-- Data visualization and result analysis.
+- Splitting data into training and test sets.
+- Training and evaluating regression and classification models.
+- Categorical data encoding using dummy variables.
+- Interpretation of R², RMSE, confusion matrix, precision and recall.
+- Data visualisation and result analysis.
 
 ## Author
 
 **Hardik Pareek**
 
-MBA – Finance & Data Science with AI
+MBA in Finance & Data Science and AI
 
 This project is part of my academic and practical learning journey in Machine Learning, Data Analysis and Financial Applications.
 

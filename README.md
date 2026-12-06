@@ -102,3 +102,11 @@ This project is part of my academic and practical learning journey in Machine Le
 ---
 
 *Disclaimer: This project is developed for educational purposes and is not intended for actual loan approval or lending decisions.*
+
+---
+
+## License
+
+The source code in this repository is released under the [MIT License](LICENSE).
+
+The dataset (`Dataset/loan_approval_dataset.csv`) comes from [Kaggle](https://www.kaggle.com/datasets/architsharma01/loan-approval-prediction-dataset) and is **not** covered by this license. Refer to the original dataset page for its terms.
